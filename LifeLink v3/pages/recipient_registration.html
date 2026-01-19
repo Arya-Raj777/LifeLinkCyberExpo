@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LifeLink Recipient Registration - Register as a recipient to find life-saving donors for blood, organ, or tissue donations">
+    <title>Recipient Registration - LifeLink</title>
+    <link rel="stylesheet" href="../css/main.css">
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Flifelink8752back.builtwithrocket.new&_be=https%3A%2F%2Fappanalytics.rocket.new&_v=0.1.13"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
+  </head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <header class="bg-surface-elevated border-b border-border sticky top-0 z-navigation">
+        <nav class="container-custom">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="home_dashboard.html" class="flex items-center gap-3 group">
+                    <svg class="w-10 h-10 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" fill="#2563EB" opacity="0.1"/>
+                        <path d="M20 8C15.5817 8 12 11.5817 12 16C12 21.25 20 32 20 32C20 32 28 21.25 28 16C28 11.5817 24.4183 8 20 8Z" fill="#2563EB"/>
+                        <circle cx="20" cy="16" r="3" fill="white"/>
+                        <path d="M20 19L18 24H22L20 19Z" fill="#DC2626"/>
+                    </svg>
+                    <span class="text-2xl font-heading font-bold text-primary">LifeLink</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="home_dashboard.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="search_and_match_results.html" class="text-text-secondary hover:text-primary transition-colors">Find Donors</a>
+                    <a href="impact_stories_hub.html" class="text-text-secondary hover:text-primary transition-colors">Impact Stories</a>
+                    <a href="dono_meter_dashboard.html" class="text-text-secondary hover:text-primary transition-colors">Dono-Meter</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="donor_registration.html" class="btn btn-outline">Become a Donor</a>
+                    <a href="recipient_registration.html" class="btn btn-primary">Find Help</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 hover:bg-surface rounded-lg transition-colors" aria-label="Toggle mobile menu">
+                    <svg class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-6 pt-2 border-t border-border mt-4">
+                <div class="flex flex-col gap-4">
+                    <a href="home_dashboard.html" class="text-text-secondary hover:text-primary transition-colors py-2">Home</a>
+                    <a href="search_and_match_results.html" class="text-text-secondary hover:text-primary transition-colors py-2">Find Donors</a>
+                    <a href="impact_stories_hub.html" class="text-text-secondary hover:text-primary transition-colors py-2">Impact Stories</a>
+                    <a href="dono_meter_dashboard.html" class="text-text-secondary hover:text-primary transition-colors py-2">Dono-Meter</a>
+                    <div class="flex flex-col gap-3 pt-4 border-t border-border">
+                        <a href="donor_registration.html" class="btn btn-outline w-full">Become a Donor</a>
+                        <a href="recipient_registration.html" class="btn btn-primary w-full">Find Help</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-accent-50 via-background to-primary-50 py-16 lg:py-20">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)"/>
+            </svg>
+        </div>
+
+        <div class="container-custom relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <!-- Trust Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-accent-100 text-accent-700 rounded-full mb-6 animate-slideDown">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="text-sm font-medium">Secure & Confidential Registration</span>
+                </div>
+
+                <h1 class="text-4xl lg:text-5xl font-heading font-bold text-text-primary mb-6 animate-slideUp">
+                    Find Your <span class="text-accent">Life-Saving Match</span>
+                </h1>
+                
+                <p class="text-lg lg:text-xl text-text-secondary mb-8 max-w-2xl mx-auto animate-slideUp" style="animation-delay: 100ms;">
+                    Register as a recipient to connect with compatible donors worldwide. Our secure platform ensures your medical information is protected while helping you find the help you need.
+                </p>
+
+                <!-- Progress Indicator -->
+                <div class="flex items-center justify-center gap-2 mb-8 animate-fadeIn" style="animation-delay: 200ms;">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-accent text-accent-foreground rounded-full flex items-center justify-center text-sm font-semibold">1</div>
+                        <span class="text-sm font-medium text-text-primary hidden sm:inline">Registration</span>
+                    </div>
+                    <div class="w-12 h-0.5 bg-border"></div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-surface border-2 border-border text-text-tertiary rounded-full flex items-center justify-center text-sm font-semibold">2</div>
+                        <span class="text-sm text-text-tertiary hidden sm:inline">Verification</span>
+                    </div>
+                    <div class="w-12 h-0.5 bg-border"></div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 bg-surface border-2 border-border text-text-tertiary rounded-full flex items-center justify-center text-sm font-semibold">3</div>
+                        <span class="text-sm text-text-tertiary hidden sm:inline">Find Match</span>
+                    </div>
+                </div>
+
+                <!-- Trust Indicators -->
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-text-secondary animate-fadeIn" style="animation-delay: 300ms;">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>HIPAA Compliant</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Medical Verification</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/>
+                        </svg>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Registration Form -->
+    <section class="section bg-background">
+        <div class="container-custom">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Main Form Column -->
+                <div class="lg:col-span-2">
+                    <form id="recipientForm" class="space-y-8">
+                        <!-- Personal Information Section -->
+                        <div class="card">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 bg-primary-100 text-primary rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h2 class="text-2xl font-heading font-bold text-text-primary">Personal Information</h2>
+                                    <p class="text-sm text-text-secondary">Please provide your accurate personal details</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="fullName" class="label">Full Name <span class="text-accent">*</span></label>
+                                    <input type="text" id="fullName" name="fullName" class="input" placeholder="John Doe" required>
+                                </div>
+
+                                <div>
+                                    <label for="age" class="label">Age <span class="text-accent">*</span></label>
+                                    <input type="number" id="age" name="age" class="input" placeholder="25" min="1" max="120" required>
+                                </div>
+
+                                <div class="md:col-span-2">
+                                    <label for="address" class="label">Address <span class="text-accent">*</span></label>
+                                    <textarea id="address" name="address" class="input min-h-[100px]" placeholder="123 Main Street, City, State, ZIP Code" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Information Section -->
+                        <div class="card">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 bg-secondary-100 text-secondary rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h2 class="text-2xl font-heading font-bold text-text-primary">Contact Information</h2>
+                                    <p class="text-sm text-text-secondary">How can we reach you?</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="email" class="label">Email Address <span class="text-accent">*</span></label>
+                                    <input type="email" id="email" name="email" class="input" placeholder="john.doe@example.com" required>
+                                </div>
+
+                                <div>
+                                    <label for="phone" class="label">Phone Number <span class="text-accent">*</span></label>
+                                    <input type="tel" id="phone" name="phone" class="input" placeholder="+1 (555) 123-4567" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Medical Requirements Section -->
+                        <div class="card">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 bg-accent-100 text-accent rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h2 class="text-2xl font-heading font-bold text-text-primary">Medical Requirements</h2>
+                                    <p class="text-sm text-text-secondary">Specify your donation needs</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="bloodGroup" class="label">Blood Group <span class="text-accent">*</span></label>
+                                    <select id="bloodGroup" name="bloodGroup" class="input" required>
+                                        <option value="">Select blood group</option>
+                                        <option value="A+">A+</option>
+                                        <option value="A-">A-</option>
+                                        <option value="B+">B+</option>
+                                        <option value="B-">B-</option>
+                                        <option value="AB+">AB+</option>
+                                        <option value="AB-">AB-</option>
+                                        <option value="O+">O+</option>
+                                        <option value="O-">O-</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="donationType" class="label">Required Donation Type <span class="text-accent">*</span></label>
+                                    <select id="donationType" name="donationType" class="input" required>
+                                        <option value="">Select donation type</option>
+                                        <option value="blood">Blood</option>
+                                        <option value="organ">Organ</option>
+                                        <option value="tissue">Tissue</option>
+                                        <option value="platelets">Platelets</option>
+                                        <option value="plasma">Plasma</option>
+                                    </select>
+                                </div>
+
+                                <div class="md:col-span-2" id="organTypeContainer" style="display: none;">
+                                    <label for="organType" class="label">Specific Organ Needed</label>
+                                    <select id="organType" name="organType" class="input">
+                                        <option value="">Select organ</option>
+                                        <option value="kidney">Kidney</option>
+                                        <option value="liver">Liver</option>
+                                        <option value="heart">Heart</option>
+                                        <option value="lung">Lung</option>
+                                        <option value="pancreas">Pancreas</option>
+                                        <option value="cornea">Cornea</option>
+                                    </select>
+                                </div>
+
+                                <div class="md:col-span-2">
+                                    <label class="label">Urgency Level <span class="text-accent">*</span></label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-2">
+                                        <label class="relative flex items-center p-4 border-2 border-border rounded-xl cursor-pointer hover:border-warning transition-colors">
+                                            <input type="radio" name="urgency" value="routine" class="sr-only peer" required>
+                                            <div class="flex items-center gap-3 w-full">
+                                                <div class="w-5 h-5 rounded-full border-2 border-border peer-checked:border-warning peer-checked:bg-warning flex items-center justify-center">
+                                                    <div class="w-2 h-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
+                                                </div>
+                                                <div class="flex-1">
+                                                    <div class="flex items-center gap-2">
+                                                        <div class="w-3 h-3 bg-warning rounded-full"></div>
+                                                        <span class="font-semibold text-text-primary">Routine</span>
+                                                    </div>
+                                                    <p class="text-xs text-text-secondary mt-1">Scheduled procedure</p>
+                                                </div>
+                                            </div>
+                                        </label>
+
+                                        <label class="relative flex items-center p-4 border-2 border-border rounded-xl cursor-pointer hover:border-accent transition-colors">
+                                            <input type="radio" name="urgency" value="urgent" class="sr-only peer" required>
+                                            <div class="flex items-center gap-3 w-full">
+                                                <div class="w-5 h-5 rounded-full border-2 border-border peer-checked:border-accent peer-checked:bg-accent flex items-center justify-center">
+                                                    <div class="w-2 h-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
+                                                </div>
+                                                <div class="flex-1">
+                                                    <div class="flex items-center gap-2">
+                                                        <div class="w-3 h-3 bg-accent rounded-full"></div>
+                                                        <span class="font-semibold text-text-primary">Urgent</span>
+                                                    </div>
+                                                    <p class="text-xs text-text-secondary mt-1">Within 30 days</p>
+                                                </div>
+                                            </div>
+                                        </label>
+
+                                        <label class="relative flex items-center p-4 border-2 border-border rounded-xl cursor-pointer hover:border-accent-700 transition-colors">
+                                            <input type="radio" name="urgency" value="emergency" class="sr-only peer" required>
+                                            <div class="flex items-center gap-3 w-full">
+                                                <div class="w-5 h-5 rounded-full border-2 border-border peer-checked:border-accent-700 peer-checked:bg-accent-700 flex items-center justify-center">
+                                                    <div class="w-2 h-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
+                                                </div>
+                                                <div class="flex-1">
+                                                    <div class="flex items-center gap-2">
+                                                        <div class="w-3 h-3 bg-accent-700 rounded-full animate-pulse"></div>
+                                                        <span class="font-semibold text-text-primary">Emergency</span>
+                                                    </div>
+                                                    <p class="text-xs text-text-secondary mt-1">Immediate need</p>
+                                                </div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="md:col-span-2">
+                                    <label for="medicalCondition" class="label">Medical Condition Details</label>
+                                    <textarea id="medicalCondition" name="medicalCondition" class="input min-h-[100px]" placeholder="Please describe your medical condition and why you need this donation..."></textarea>
+                                    <p class="text-xs text-text-secondary mt-2">This information helps us find the most suitable match</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Emergency Contact Section -->
+                        <div class="card">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 bg-warning-100 text-warning rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h2 class="text-2xl font-heading font-bold text-text-primary">Emergency Contact</h2>
+                                    <p class="text-sm text-text-secondary">Who should we contact in case of emergency?</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="emergencyName" class="label">Contact Name <span class="text-accent">*</span></label>
+                                    <input type="text" id="emergencyName" name="emergencyName" class="input" placeholder="Jane Doe" required>
+                                </div>
+
+                                <div>
+                                    <label for="emergencyRelation" class="label">Relationship <span class="text-accent">*</span></label>
+                                    <select id="emergencyRelation" name="emergencyRelation" class="input" required>
+                                        <option value="">Select relationship</option>
+                                        <option value="spouse">Spouse</option>
+                                        <option value="parent">Parent</option>
+                                        <option value="sibling">Sibling</option>
+                                        <option value="child">Child</option>
+                                        <option value="friend">Friend</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="emergencyPhone" class="label">Phone Number <span class="text-accent">*</span></label>
+                                    <input type="tel" id="emergencyPhone" name="emergencyPhone" class="input" placeholder="+1 (555) 987-6543" required>
+                                </div>
+
+                                <div>
+                                    <label for="emergencyEmail" class="label">Email Address</label>
+                                    <input type="email" id="emergencyEmail" name="emergencyEmail" class="input" placeholder="jane.doe@example.com">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Healthcare Provider Section -->
+                        <div class="card">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 bg-success-100 text-success rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h2 class="text-2xl font-heading font-bold text-text-primary">Healthcare Provider</h2>
+                                    <p class="text-sm text-text-secondary">Your current medical facility information</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="hospitalName" class="label">Hospital/Clinic Name</label>
+                                    <input type="text" id="hospitalName" name="hospitalName" class="input" placeholder="City General Hospital">
+                                </div>
+
+                                <div>
+                                    <label for="doctorName" class="label">Primary Physician Name</label>
+                                    <input type="text" id="doctorName" name="doctorName" class="input" placeholder="Dr. Sarah Johnson">
+                                </div>
+
+                                <div>
+                                    <label for="doctorPhone" class="label">Physician Contact</label>
+                                    <input type="tel" id="doctorPhone" name="doctorPhone" class="input" placeholder="+1 (555) 234-5678">
+                                </div>
+
+                                <div>
+                                    <label for="medicalRecordNumber" class="label">Medical Record Number</label>
+                                    <input type="text" id="medicalRecordNumber" name="medicalRecordNumber" class="input" placeholder="MRN-123456">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Verification Questionnaire Section -->
+                        <div class="card">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 bg-achievement-100 text-achievement rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h2 class="text-2xl font-heading font-bold text-text-primary">Health Verification</h2>
+                                    <p class="text-sm text-text-secondary">Please answer these questions honestly</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div class="p-4 bg-primary-50 border border-primary-200 rounded-xl">
+                                    <div class="flex items-start gap-3">
+                                        <svg class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <p class="text-sm text-primary-800">All information provided will be kept strictly confidential and used only for matching purposes. Your medical records will be verified by our healthcare professionals.</p>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <div class="p-4 border border-border rounded-xl hover:border-primary transition-colors">
+                                        <label class="flex items-start gap-3 cursor-pointer">
+                                            <input type="checkbox" name="verification1" class="mt-1 w-5 h-5 text-primary rounded border-border focus:ring-primary" required>
+                                            <div>
+                                                <span class="font-medium text-text-primary">I confirm that all medical information provided is accurate and up-to-date</span>
+                                                <p class="text-sm text-text-secondary mt-1">Providing false information may delay your treatment</p>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <div class="p-4 border border-border rounded-xl hover:border-primary transition-colors">
+                                        <label class="flex items-start gap-3 cursor-pointer">
+                                            <input type="checkbox" name="verification2" class="mt-1 w-5 h-5 text-primary rounded border-border focus:ring-primary" required>
+                                            <div>
+                                                <span class="font-medium text-text-primary">I authorize LifeLink to contact my healthcare provider for verification</span>
+                                                <p class="text-sm text-text-secondary mt-1">This helps us ensure the best possible match</p>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <div class="p-4 border border-border rounded-xl hover:border-primary transition-colors">
+                                        <label class="flex items-start gap-3 cursor-pointer">
+                                            <input type="checkbox" name="verification3" class="mt-1 w-5 h-5 text-primary rounded border-border focus:ring-primary" required>
+                                            <div>
+                                                <span class="font-medium text-text-primary">I understand that donor matching is based on medical compatibility</span>
+                                                <p class="text-sm text-text-secondary mt-1">Matches are determined by medical criteria, not preferences</p>
+                                            </div>
+                                        </label>
+                                    </div>
+
+                                    <div class="p-4 border border-border rounded-xl hover:border-primary transition-colors">
+                                        <label class="flex items-start gap-3 cursor-pointer">
+                                            <input type="checkbox" name="verification4" class="mt-1 w-5 h-5 text-primary rounded border-border focus:ring-primary" required>
+                                            <div>
+                                                <span class="font-medium text-text-primary">I consent to receive notifications about potential donor matches</span>
+                                                <p class="text-sm text-text-secondary mt-1">We'll notify you via email and SMS when matches are found</p>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Privacy & Consent Section -->
+                        <div class="card">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 bg-primary-100 text-primary rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h2 class="text-2xl font-heading font-bold text-text-primary">Privacy & Consent</h2>
+                                    <p class="text-sm text-text-secondary">Your data security is our priority</p>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="p-4 bg-surface rounded-xl">
+                                    <label class="flex items-start gap-3 cursor-pointer">
+                                        <input type="checkbox" name="privacyPolicy" class="mt-1 w-5 h-5 text-primary rounded border-border focus:ring-primary" required>
+                                        <div>
+                                            <span class="font-medium text-text-primary">I have read and agree to the <a href="javascript:void(0)" class="text-primary hover:underline">Privacy Policy</a></span>
+                                            <p class="text-sm text-text-secondary mt-1">We protect your medical information according to HIPAA regulations</p>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="p-4 bg-surface rounded-xl">
+                                    <label class="flex items-start gap-3 cursor-pointer">
+                                        <input type="checkbox" name="termsOfService" class="mt-1 w-5 h-5 text-primary rounded border-border focus:ring-primary" required>
+                                        <div>
+                                            <span class="font-medium text-text-primary">I agree to the <a href="javascript:void(0)" class="text-primary hover:underline">Terms of Service</a></span>
+                                            <p class="text-sm text-text-secondary mt-1">Review our terms for using the LifeLink platform</p>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="p-4 bg-surface rounded-xl">
+                                    <label class="flex items-start gap-3 cursor-pointer">
+                                        <input type="checkbox" name="dataSharing" class="mt-1 w-5 h-5 text-primary rounded border-border focus:ring-primary">
+                                        <div>
+                                            <span class="font-medium text-text-primary">I consent to share my success story (optional)</span>
+                                            <p class="text-sm text-text-secondary mt-1">Help inspire others by sharing your journey anonymously</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <button type="submit" class="btn btn-accent text-lg px-8 h-14 w-full sm:w-auto shadow-elevation-md hover:shadow-elevation-lg">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                Complete Registration
+                            </button>
+                            <a href="home_dashboard.html" class="btn btn-ghost w-full sm:w-auto">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sidebar Information -->
+                <div class="lg:col-span-1 space-y-6">
+                    <!-- What to Expect Card -->
+                    <div class="card sticky top-24">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary-100 text-primary rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-text-primary">What to Expect</h3>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex gap-3">
+                                <div class="w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0">1</div>
+                                <div>
+                                    <h4 class="font-medium text-text-primary mb-1">Registration</h4>
+                                    <p class="text-sm text-text-secondary">Complete this form with accurate medical information</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0">2</div>
+                                <div>
+                                    <h4 class="font-medium text-text-primary mb-1">Verification</h4>
+                                    <p class="text-sm text-text-secondary">Our team will verify your information within 24-48 hours</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0">3</div>
+                                <div>
+                                    <h4 class="font-medium text-text-primary mb-1">Matching</h4>
+                                    <p class="text-sm text-text-secondary">We'll search our database for compatible donors</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <div class="w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0">4</div>
+                                <div>
+                                    <h4 class="font-medium text-text-primary mb-1">Notification</h4>
+                                    <p class="text-sm text-text-secondary">You'll be notified when potential matches are found</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Support Card -->
+                    <div class="card bg-gradient-to-br from-primary-50 to-secondary-50 border-primary-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-primary text-primary-foreground rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-text-primary">Need Help?</h3>
+                        </div>
+
+                        <p class="text-sm text-text-secondary mb-4">Our support team is available 24/7 to assist you with the registration process.</p>
+
+                        <div class="space-y-3">
+                            <a href="javascript:void(0)" class="flex items-center gap-3 p-3 bg-white rounded-lg hover:shadow-md transition-all">
+                                <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-medium text-text-primary">Call Us</p>
+                                    <p class="text-xs text-text-secondary">1-800-LIFELINK</p>
+                                </div>
+                            </a>
+
+                            <a href="javascript:void(0)" class="flex items-center gap-3 p-3 bg-white rounded-lg hover:shadow-md transition-all">
+                                <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-medium text-text-primary">Email Us</p>
+                                    <p class="text-xs text-text-secondary">support@lifelink.org</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Educational Resources -->
+                    <div class="card">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 bg-secondary-100 text-secondary rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-text-primary">Learn More</h3>
+                        </div>
+
+                        <div class="space-y-3">
+                            <a href="javascript:void(0)" class="block p-3 bg-surface rounded-lg hover:bg-primary-50 transition-colors group">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-medium text-text-primary group-hover:text-primary">Understanding Blood Types</span>
+                                    <svg class="w-4 h-4 text-text-tertiary group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </div>
+                            </a>
+
+                            <a href="javascript:void(0)" class="block p-3 bg-surface rounded-lg hover:bg-primary-50 transition-colors group">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-medium text-text-primary group-hover:text-primary">Organ Donation Process</span>
+                                    <svg class="w-4 h-4 text-text-tertiary group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </div>
+                            </a>
+
+                            <a href="javascript:void(0)" class="block p-3 bg-surface rounded-lg hover:bg-primary-50 transition-colors group">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-medium text-text-primary group-hover:text-primary">Patient Rights & Privacy</span>
+                                    <svg class="w-4 h-4 text-text-tertiary group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Card -->
+                    <div class="card bg-gradient-to-br from-success-50 to-secondary-50 border-success-200">
+                        <div class="text-center">
+                            <div class="inline-flex items-center justify-center w-16 h-16 bg-success text-success-foreground rounded-full mb-4">
+                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="text-3xl font-heading font-bold text-success mb-2">98%</div>
+                            <p class="text-sm text-text-secondary mb-4">Match Success Rate</p>
+                            <p class="text-xs text-text-secondary">Over 89,000 successful matches made through LifeLink</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-elevated border-t border-border py-12">
+        <div class="container-custom">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="18" fill="#2563EB" opacity="0.1"/>
+                            <path d="M20 8C15.5817 8 12 11.5817 12 16C12 21.25 20 32 20 32C20 32 28 21.25 28 16C28 11.5817 24.4183 8 20 8Z" fill="#2563EB"/>
+                            <circle cx="20" cy="16" r="3" fill="white"/>
+                            <path d="M20 19L18 24H22L20 19Z" fill="#DC2626"/>
+                        </svg>
+                        <span class="text-xl font-heading font-bold text-primary">LifeLink</span>
+                    </div>
+                    <p class="text-sm text-text-secondary mb-4">Connecting life-saving donors with recipients worldwide.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-surface hover:bg-primary hover:text-primary-foreground rounded-lg flex items-center justify-center transition-colors" aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-surface hover:bg-primary hover:text-primary-foreground rounded-lg flex items-center justify-center transition-colors" aria-label="Twitter">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-surface hover:bg-primary hover:text-primary-foreground rounded-lg flex items-center justify-center transition-colors" aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-semibold text-text-primary mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="home_dashboard.html" class="text-sm text-text-secondary hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="donor_registration.html" class="text-sm text-text-secondary hover:text-primary transition-colors">Become a Donor</a></li>
+                        <li><a href="recipient_registration.html" class="text-sm text-text-secondary hover:text-primary transition-colors">Find Help</a></li>
+                        <li><a href="search_and_match_results.html" class="text-sm text-text-secondary hover:text-primary transition-colors">Search Donors</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h3 class="font-semibold text-text-primary mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="impact_stories_hub.html" class="text-sm text-text-secondary hover:text-primary transition-colors">Impact Stories</a></li>
+                        <li><a href="dono_meter_dashboard.html" class="text-sm text-text-secondary hover:text-primary transition-colors">Dono-Meter</a></li>
+                        <li><a href="javascript:void(0)" class="text-sm text-text-secondary hover:text-primary transition-colors">Education Hub</a></li>
+                        <li><a href="javascript:void(0)" class="text-sm text-text-secondary hover:text-primary transition-colors">Community Forum</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="font-semibold text-text-primary mb-4">Contact</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2 text-sm text-text-secondary">
+                            <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>support@lifelink.org</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-text-secondary">
+                            <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span>1-800-LIFELINK</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-text-secondary">
+                            <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span>Global Headquarters<br>New York, USA</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-text-secondary">© 2026 LifeLink. All Rights Reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="javascript:void(0)" class="text-sm text-text-secondary hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="text-sm text-text-secondary hover:text-primary transition-colors">Terms of Service</a>
+                    <a href="javascript:void(0)" class="text-sm text-text-secondary hover:text-primary transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal-overlay hidden">
+        <div class="modal-content max-w-md">
+            <div class="p-8 text-center">
+                <div class="inline-flex items-center justify-center w-20 h-20 bg-success-100 text-success rounded-full mb-6">
+                    <svg class="w-10 h-10" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-heading font-bold text-text-primary mb-4">Registration Successful!</h3>
+                <p class="text-text-secondary mb-6">Your recipient profile has been created. Our team will verify your information within 24-48 hours and notify you when matches are found.</p>
+                <div class="flex flex-col gap-3">
+                    <a href="search_and_match_results.html" class="btn btn-primary w-full">Search for Donors</a>
+                    <a href="home_dashboard.html" class="btn btn-outline w-full">Return to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Show/Hide Organ Type based on Donation Type
+        const donationType = document.getElementById('donationType');
+        const organTypeContainer = document.getElementById('organTypeContainer');
+
+        donationType.addEventListener('change', (e) => {
+            if (e.target.value === 'organ') {
+                organTypeContainer.style.display = 'block';
+                document.getElementById('organType').required = true;
+            } else {
+                organTypeContainer.style.display = 'none';
+                document.getElementById('organType').required = false;
+            }
+        });
+
+        // Form Submission
+        const recipientForm = document.getElementById('recipientForm');
+        const successModal = document.getElementById('successModal');
+
+        recipientForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Validate form
+            if (!recipientForm.checkValidity()) {
+                recipientForm.reportValidity();
+                return;
+            }
+
+            // Show success modal
+            successModal.classList.remove('hidden');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Close modal on overlay click
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) {
+                successModal.classList.add('hidden');
+            }
+        });
+
+        // Form validation feedback
+        const inputs = document.querySelectorAll('input[required], select[required], textarea[required]');
+        inputs.forEach(input => {
+            input.addEventListener('invalid', (e) => {
+                e.target.classList.add('input-error');
+            });
+            
+            input.addEventListener('input', (e) => {
+                if (e.target.validity.valid) {
+                    e.target.classList.remove('input-error');
+                }
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

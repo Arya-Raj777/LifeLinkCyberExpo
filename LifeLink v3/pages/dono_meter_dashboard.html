@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your donation achievements, points, and impact with LifeLink's Dono-Meter Dashboard - gamified donation tracking">
+    <title>Dono-Meter Dashboard - LifeLink</title>
+    <link rel="stylesheet" href="../css/main.css">
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Flifelink8752back.builtwithrocket.new&_be=https%3A%2F%2Fappanalytics.rocket.new&_v=0.1.13"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
+  </head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <header class="bg-surface-elevated border-b border-border sticky top-0 z-navigation">
+        <nav class="container-custom">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="home_dashboard.html" class="flex items-center gap-3 group">
+                    <svg class="w-10 h-10 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="20" r="18" fill="#2563EB" opacity="0.1"/>
+                        <path d="M20 8C15.5817 8 12 11.5817 12 16C12 21.25 20 32 20 32C20 32 28 21.25 28 16C28 11.5817 24.4183 8 20 8Z" fill="#2563EB"/>
+                        <circle cx="20" cy="16" r="3" fill="white"/>
+                        <path d="M20 19L18 24H22L20 19Z" fill="#DC2626"/>
+                    </svg>
+                    <span class="text-2xl font-heading font-bold text-primary">LifeLink</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="home_dashboard.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="search_and_match_results.html" class="text-text-secondary hover:text-primary transition-colors">Find Donors</a>
+                    <a href="impact_stories_hub.html" class="text-text-secondary hover:text-primary transition-colors">Impact Stories</a>
+                    <a href="dono_meter_dashboard.html" class="text-primary font-medium hover:text-primary-700 transition-colors">Dono-Meter</a>
+                </div>
+
+                <!-- User Profile -->
+                <div class="hidden md:flex items-center gap-4">
+                    <button class="relative p-2 hover:bg-surface rounded-lg transition-colors" aria-label="Notifications">
+                        <svg class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
+                        <span class="absolute top-1 right-1 w-2 h-2 bg-accent rounded-full"></span>
+                    </button>
+                    <div class="flex items-center gap-3 pl-4 border-l border-border">
+                        <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1f111493f-1763295642622.png" 
+                             alt="Profile picture of Michael Chen, active donor" 
+                             class="w-10 h-10 rounded-full object-cover"
+                             loading="lazy"
+                             onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                        <div class="text-left">
+                            <p class="text-sm font-medium text-text-primary">Michael Chen</p>
+                            <p class="text-xs text-text-secondary">Golden Donor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 hover:bg-surface rounded-lg transition-colors" aria-label="Toggle mobile menu">
+                    <svg class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden pb-6 pt-2 border-t border-border mt-4">
+                <div class="flex flex-col gap-4">
+                    <a href="home_dashboard.html" class="text-text-secondary hover:text-primary transition-colors py-2">Home</a>
+                    <a href="search_and_match_results.html" class="text-text-secondary hover:text-primary transition-colors py-2">Find Donors</a>
+                    <a href="impact_stories_hub.html" class="text-text-secondary hover:text-primary transition-colors py-2">Impact Stories</a>
+                    <a href="dono_meter_dashboard.html" class="text-primary font-medium py-2">Dono-Meter</a>
+                    <div class="flex items-center gap-3 pt-4 border-t border-border">
+                        <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1f111493f-1763295642622.png" 
+                             alt="Profile picture of Michael Chen, active donor" 
+                             class="w-10 h-10 rounded-full object-cover"
+                             loading="lazy"
+                             onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                        <div>
+                            <p class="text-sm font-medium text-text-primary">Michael Chen</p>
+                            <p class="text-xs text-text-secondary">Golden Donor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Achievement Celebration Modal -->
+    <div id="achievementModal" class="modal-overlay hidden" role="dialog" aria-labelledby="achievementTitle" aria-modal="true">
+        <div class="modal-content max-w-md">
+            <div class="p-8 text-center">
+                <div class="inline-flex items-center justify-center w-24 h-24 bg-achievement-100 rounded-full mb-6 animate-scaleIn">
+                    <svg class="w-12 h-12 text-achievement" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                </div>
+                <h2 id="achievementTitle" class="text-2xl font-heading font-bold text-text-primary mb-3">New Achievement Unlocked!</h2>
+                <p class="text-lg text-achievement font-semibold mb-2">Century Club</p>
+                <p class="text-text-secondary mb-6">You've reached 100 total donation points!</p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="shareAchievement()" class="btn btn-primary flex-1">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                        </svg>
+                        Share Achievement
+                    </button>
+                    <button onclick="closeAchievementModal()" class="btn btn-outline flex-1">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section with Stats Overview -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-achievement-50 via-background to-primary-50 py-12 lg:py-16">
+        <div class="absolute inset-0 opacity-5">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="donoGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#donoGrid)"/>
+            </svg>
+        </div>
+
+        <div class="container-custom relative z-10">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-achievement-100 text-achievement-700 rounded-full mb-4">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <span class="text-sm font-medium">Your Impact Dashboard</span>
+                </div>
+                <h1 class="text-3xl lg:text-4xl font-heading font-bold text-text-primary mb-3">Dono-Meter Dashboard</h1>
+                <p class="text-lg text-text-secondary max-w-2xl mx-auto">Track your achievements, celebrate milestones, and see the lives you've touched</p>
+            </div>
+
+            <!-- Quick Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                <!-- Total Points -->
+                <div class="card text-center group hover:shadow-elevation-md transition-all">
+                    <div class="inline-flex items-center justify-center w-14 h-14 bg-achievement-100 text-achievement rounded-xl mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                    </div>
+                    <div class="text-3xl font-heading font-bold text-achievement mb-1" id="totalPoints">1,250</div>
+                    <p class="text-sm text-text-secondary">Total Points</p>
+                </div>
+
+                <!-- Lives Saved -->
+                <div class="card text-center group hover:shadow-elevation-md transition-all">
+                    <div class="inline-flex items-center justify-center w-14 h-14 bg-accent-100 text-accent rounded-xl mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="text-3xl font-heading font-bold text-accent mb-1" id="livesSaved">50</div>
+                    <p class="text-sm text-text-secondary">Lives Saved</p>
+                </div>
+
+                <!-- Total Donations -->
+                <div class="card text-center group hover:shadow-elevation-md transition-all">
+                    <div class="inline-flex items-center justify-center w-14 h-14 bg-success-100 text-success rounded-xl mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="text-3xl font-heading font-bold text-success mb-1">50</div>
+                    <p class="text-sm text-text-secondary">Total Donations</p>
+                </div>
+
+                <!-- Community Rank -->
+                <div class="card text-center group hover:shadow-elevation-md transition-all">
+                    <div class="inline-flex items-center justify-center w-14 h-14 bg-primary-100 text-primary rounded-xl mb-4 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                        </svg>
+                    </div>
+                    <div class="text-3xl font-heading font-bold text-primary mb-1">#127</div>
+                    <p class="text-sm text-text-secondary">Community Rank</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <section class="section bg-background">
+        <div class="container-custom">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left Column: Progress & Achievements -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- Current Level Progress -->
+                    <div class="card">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <h2 class="text-2xl font-heading font-bold text-text-primary mb-2">Golden Donor Level</h2>
+                                <p class="text-text-secondary">250 points to Platinum Donor</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-3xl font-heading font-bold text-achievement">Level 5</div>
+                                <p class="text-sm text-text-secondary">Current Tier</p>
+                            </div>
+                        </div>
+                        
+                        <div class="relative">
+                            <div class="progress-bar h-4 mb-3">
+                                <div class="progress-fill bg-achievement" style="width: 83.33%" id="levelProgress"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-text-secondary">1,250 / 1,500 points</span>
+                                <span class="text-achievement font-semibold">83%</span>
+                            </div>
+                        </div>
+
+                        <!-- Milestone Markers -->
+                        <div class="grid grid-cols-5 gap-2 mt-6">
+                            <div class="text-center">
+                                <div class="w-12 h-12 mx-auto bg-success rounded-full flex items-center justify-center mb-2">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-text-secondary">Bronze</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-12 h-12 mx-auto bg-success rounded-full flex items-center justify-center mb-2">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-text-secondary">Silver</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-12 h-12 mx-auto bg-success rounded-full flex items-center justify-center mb-2">
+                                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-text-secondary">Gold</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-12 h-12 mx-auto bg-achievement rounded-full flex items-center justify-center mb-2 animate-pulse">
+                                    <span class="text-white font-bold">5</span>
+                                </div>
+                                <p class="text-xs text-achievement font-semibold">Golden</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-12 h-12 mx-auto bg-surface border-2 border-border rounded-full flex items-center justify-center mb-2">
+                                    <svg class="w-6 h-6 text-text-tertiary" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <p class="text-xs text-text-tertiary">Platinum</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Badge Collection -->
+                    <div class="card">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-2xl font-heading font-bold text-text-primary">Achievement Badges</h2>
+                            <span class="badge badge-achievement">12 / 24 Earned</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                            <!-- Earned Badge 1 -->
+                            <div class="text-center group cursor-pointer" onclick="showBadgeDetails('First Drop')">
+                                <div class="relative inline-block mb-3">
+                                    <div class="w-20 h-20 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full flex items-center justify-center shadow-elevation-md group-hover:shadow-elevation-lg group-hover:scale-110 transition-all">
+                                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div class="absolute -top-1 -right-1 w-6 h-6 bg-success rounded-full flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-text-primary">First Drop</p>
+                                <p class="text-xs text-text-secondary">First donation</p>
+                            </div>
+
+                            <!-- Earned Badge 2 -->
+                            <div class="text-center group cursor-pointer" onclick="showBadgeDetails('Week Warrior')">
+                                <div class="relative inline-block mb-3">
+                                    <div class="w-20 h-20 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center shadow-elevation-md group-hover:shadow-elevation-lg group-hover:scale-110 transition-all">
+                                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div class="absolute -top-1 -right-1 w-6 h-6 bg-success rounded-full flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-text-primary">Week Warrior</p>
+                                <p class="text-xs text-text-secondary">7 day streak</p>
+                            </div>
+
+                            <!-- Earned Badge 3 -->
+                            <div class="text-center group cursor-pointer" onclick="showBadgeDetails('Century Club')">
+                                <div class="relative inline-block mb-3">
+                                    <div class="w-20 h-20 bg-gradient-to-br from-achievement-400 to-achievement-600 rounded-full flex items-center justify-center shadow-elevation-md group-hover:shadow-elevation-lg group-hover:scale-110 transition-all">
+                                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="absolute -top-1 -right-1 w-6 h-6 bg-success rounded-full flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-text-primary">Century Club</p>
+                                <p class="text-xs text-text-secondary">100 points</p>
+                            </div>
+
+                            <!-- Earned Badge 4 -->
+                            <div class="text-center group cursor-pointer" onclick="showBadgeDetails('Life Saver')">
+                                <div class="relative inline-block mb-3">
+                                    <div class="w-20 h-20 bg-gradient-to-br from-success-400 to-success-600 rounded-full flex items-center justify-center shadow-elevation-md group-hover:shadow-elevation-lg group-hover:scale-110 transition-all">
+                                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div class="absolute -top-1 -right-1 w-6 h-6 bg-success rounded-full flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-text-primary">Life Saver</p>
+                                <p class="text-xs text-text-secondary">10 lives saved</p>
+                            </div>
+
+                            <!-- Locked Badge 1 -->
+                            <div class="text-center opacity-50">
+                                <div class="relative inline-block mb-3">
+                                    <div class="w-20 h-20 bg-surface border-2 border-border rounded-full flex items-center justify-center">
+                                        <svg class="w-10 h-10 text-text-tertiary" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-text-secondary">Marathon</p>
+                                <p class="text-xs text-text-tertiary">30 day streak</p>
+                                <div class="mt-2">
+                                    <div class="progress-bar h-1">
+                                        <div class="progress-fill" style="width: 40%"></div>
+                                    </div>
+                                    <p class="text-xs text-text-tertiary mt-1">12/30 days</p>
+                                </div>
+                            </div>
+
+                            <!-- Locked Badge 2 -->
+                            <div class="text-center opacity-50">
+                                <div class="relative inline-block mb-3">
+                                    <div class="w-20 h-20 bg-surface border-2 border-border rounded-full flex items-center justify-center">
+                                        <svg class="w-10 h-10 text-text-tertiary" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-text-secondary">Hero Status</p>
+                                <p class="text-xs text-text-tertiary">50 lives saved</p>
+                                <div class="mt-2">
+                                    <div class="progress-bar h-1">
+                                        <div class="progress-fill" style="width: 20%"></div>
+                                    </div>
+                                    <p class="text-xs text-text-tertiary mt-1">10/50 lives</p>
+                                </div>
+                            </div>
+
+                            <!-- Locked Badge 3 -->
+                            <div class="text-center opacity-50">
+                                <div class="relative inline-block mb-3">
+                                    <div class="w-20 h-20 bg-surface border-2 border-border rounded-full flex items-center justify-center">
+                                        <svg class="w-10 h-10 text-text-tertiary" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-text-secondary">Platinum</p>
+                                <p class="text-xs text-text-tertiary">1,500 points</p>
+                                <div class="mt-2">
+                                    <div class="progress-bar h-1">
+                                        <div class="progress-fill" style="width: 83%"></div>
+                                    </div>
+                                    <p class="text-xs text-text-tertiary mt-1">1,250/1,500</p>
+                                </div>
+                            </div>
+
+                            <!-- Locked Badge 4 -->
+                            <div class="text-center opacity-50">
+                                <div class="relative inline-block mb-3">
+                                    <div class="w-20 h-20 bg-surface border-2 border-border rounded-full flex items-center justify-center">
+                                        <svg class="w-10 h-10 text-text-tertiary" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <p class="text-sm font-semibold text-text-secondary">Legend</p>
+                                <p class="text-xs text-text-tertiary">100 donations</p>
+                                <div class="mt-2">
+                                    <div class="progress-bar h-1">
+                                        <div class="progress-fill" style="width: 50%"></div>
+                                    </div>
+                                    <p class="text-xs text-text-tertiary mt-1">50/100</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Donation History Chart -->
+                    <div class="card">
+                        <h2 class="text-2xl font-heading font-bold text-text-primary mb-6">Donation History</h2>
+                        
+                        <!-- Chart Container -->
+                        <div class="relative h-64 mb-6" role="img" aria-label="Bar chart showing monthly donation frequency over the past 6 months">
+                            <svg class="w-full h-full" viewBox="0 0 600 250" preserveAspectRatio="xMidYMid meet">
+                                <!-- Y-axis labels -->
+                                <text x="30" y="20" class="text-xs fill-current text-text-secondary">12</text>
+                                <text x="30" y="70" class="text-xs fill-current text-text-secondary">9</text>
+                                <text x="30" y="120" class="text-xs fill-current text-text-secondary">6</text>
+                                <text x="30" y="170" class="text-xs fill-current text-text-secondary">3</text>
+                                <text x="30" y="220" class="text-xs fill-current text-text-secondary">0</text>
+
+                                <!-- Grid lines -->
+                                <line x1="50" y1="20" x2="580" y2="20" stroke="currentColor" class="text-border" stroke-width="1"/>
+                                <line x1="50" y1="70" x2="580" y2="70" stroke="currentColor" class="text-border" stroke-width="1"/>
+                                <line x1="50" y1="120" x2="580" y2="120" stroke="currentColor" class="text-border" stroke-width="1"/>
+                                <line x1="50" y1="170" x2="580" y2="170" stroke="currentColor" class="text-border" stroke-width="1"/>
+                                <line x1="50" y1="220" x2="580" y2="220" stroke="currentColor" class="text-border" stroke-width="1"/>
+
+                                <!-- Bars -->
+                                <rect x="70" y="120" width="60" height="100" fill="#2563EB" rx="4" class="hover:opacity-80 transition-opacity cursor-pointer">
+                                    <title>August: 6 donations</title>
+                                </rect>
+                                <rect x="150" y="70" width="60" height="150" fill="#2563EB" rx="4" class="hover:opacity-80 transition-opacity cursor-pointer">
+                                    <title>September: 9 donations</title>
+                                </rect>
+                                <rect x="230" y="103" width="60" height="117" fill="#2563EB" rx="4" class="hover:opacity-80 transition-opacity cursor-pointer">
+                                    <title>October: 7 donations</title>
+                                </rect>
+                                <rect x="310" y="20" width="60" height="200" fill="#7C3AED" rx="4" class="hover:opacity-80 transition-opacity cursor-pointer">
+                                    <title>November: 12 donations</title>
+                                </rect>
+                                <rect x="390" y="87" width="60" height="133" fill="#2563EB" rx="4" class="hover:opacity-80 transition-opacity cursor-pointer">
+                                    <title>December: 8 donations</title>
+                                </rect>
+                                <rect x="470" y="53" width="60" height="167" fill="#2563EB" rx="4" class="hover:opacity-80 transition-opacity cursor-pointer">
+                                    <title>January: 10 donations</title>
+                                </rect>
+
+                                <!-- X-axis labels -->
+                                <text x="90" y="245" class="text-xs fill-current text-text-secondary">Aug</text>
+                                <text x="170" y="245" class="text-xs fill-current text-text-secondary">Sep</text>
+                                <text x="250" y="245" class="text-xs fill-current text-text-secondary">Oct</text>
+                                <text x="330" y="245" class="text-xs fill-current text-text-secondary">Nov</text>
+                                <text x="410" y="245" class="text-xs fill-current text-text-secondary">Dec</text>
+                                <text x="490" y="245" class="text-xs fill-current text-text-secondary">Jan</text>
+                            </svg>
+                        </div>
+
+                        <!-- Chart Legend -->
+                        <div class="flex items-center justify-center gap-6 text-sm">
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 bg-primary rounded"></div>
+                                <span class="text-text-secondary">Regular Donations</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-4 h-4 bg-achievement rounded"></div>
+                                <span class="text-text-secondary">Milestone Month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="card">
+                        <h2 class="text-2xl font-heading font-bold text-text-primary mb-6">Recent Activity</h2>
+                        
+                        <div class="space-y-4">
+                            <!-- Activity Item 1 -->
+                            <div class="flex items-start gap-4 p-4 bg-surface rounded-xl hover:shadow-sm transition-shadow">
+                                <div class="w-12 h-12 bg-success-100 text-success rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-semibold text-text-primary mb-1">Blood Donation Completed</p>
+                                    <p class="text-sm text-text-secondary mb-2">Donated O- blood at City Hospital</p>
+                                    <div class="flex items-center gap-2">
+                                        <span class="badge badge-success">+25 Points</span>
+                                        <span class="text-xs text-text-tertiary">2 days ago</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Activity Item 2 -->
+                            <div class="flex items-start gap-4 p-4 bg-surface rounded-xl hover:shadow-sm transition-shadow">
+                                <div class="w-12 h-12 bg-achievement-100 text-achievement rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-semibold text-text-primary mb-1">New Badge Earned</p>
+                                    <p class="text-sm text-text-secondary mb-2">Unlocked "Century Club" achievement</p>
+                                    <div class="flex items-center gap-2">
+                                        <span class="badge badge-achievement">Badge Unlocked</span>
+                                        <span class="text-xs text-text-tertiary">5 days ago</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Activity Item 3 -->
+                            <div class="flex items-start gap-4 p-4 bg-surface rounded-xl hover:shadow-sm transition-shadow">
+                                <div class="w-12 h-12 bg-primary-100 text-primary rounded-full flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                                        <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-semibold text-text-primary mb-1">Profile Viewed</p>
+                                    <p class="text-sm text-text-secondary mb-2">Your donor profile was viewed by 3 recipients</p>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs text-text-tertiary">1 week ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Leaderboard & Rewards -->
+                <div class="space-y-8">
+                    <!-- Community Leaderboard -->
+                    <div class="card">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-heading font-bold text-text-primary">Community Leaders</h2>
+                            <button class="text-sm text-primary hover:text-primary-700 font-medium">View All</button>
+                        </div>
+
+                        <div class="space-y-4">
+                            <!-- Leader 1 -->
+                            <div class="flex items-center gap-3 p-3 bg-achievement-50 rounded-xl border border-achievement-200">
+                                <div class="w-8 h-8 bg-achievement text-white rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">1</div>
+                                <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1658b37dd-1763299021458.png" 
+                                     alt="Profile picture of Sarah Johnson, top community donor" 
+                                     class="w-10 h-10 rounded-full object-cover"
+                                     loading="lazy"
+                                     onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <p class="font-semibold text-text-primary text-sm">Sarah Johnson</p>
+                                    <p class="text-xs text-text-secondary">2,847 points</p>
+                                </div>
+                                <svg class="w-5 h-5 text-achievement" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                </svg>
+                            </div>
+
+                            <!-- Leader 2 -->
+                            <div class="flex items-center gap-3 p-3 bg-surface rounded-xl">
+                                <div class="w-8 h-8 bg-text-secondary text-white rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">2</div>
+                                <img src="https://img.rocket.new/generatedImages/rocket_gen_img_14a5ca983-1763300171126.png" 
+                                     alt="Profile picture of David Martinez, second place donor" 
+                                     class="w-10 h-10 rounded-full object-cover"
+                                     loading="lazy"
+                                     onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <p class="font-semibold text-text-primary text-sm">David Martinez</p>
+                                    <p class="text-xs text-text-secondary">2,156 points</p>
+                                </div>
+                            </div>
+
+                            <!-- Leader 3 -->
+                            <div class="flex items-center gap-3 p-3 bg-surface rounded-xl">
+                                <div class="w-8 h-8 bg-text-tertiary text-white rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">3</div>
+                                <img src="https://img.rocket.new/generatedImages/rocket_gen_img_16ffe2d9e-1763296688681.png" 
+                                     alt="Profile picture of Emma Wilson, third place donor" 
+                                     class="w-10 h-10 rounded-full object-cover"
+                                     loading="lazy"
+                                     onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <p class="font-semibold text-text-primary text-sm">Emma Wilson</p>
+                                    <p class="text-xs text-text-secondary">1,923 points</p>
+                                </div>
+                            </div>
+
+                            <!-- Current User -->
+                            <div class="flex items-center gap-3 p-3 bg-primary-50 rounded-xl border border-primary-200">
+                                <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">127</div>
+                                <img src="https://img.rocket.new/generatedImages/rocket_gen_img_11e223970-1767170769836.png" 
+                                     alt="Your profile picture" 
+                                     class="w-10 h-10 rounded-full object-cover"
+                                     loading="lazy"
+                                     onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;">
+                                <div class="flex-1">
+                                    <p class="font-semibold text-primary text-sm">You</p>
+                                    <p class="text-xs text-text-secondary">1,250 points</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Available Rewards -->
+                    <div class="card">
+                        <h2 class="text-xl font-heading font-bold text-text-primary mb-6">Available Rewards</h2>
+
+                        <div class="space-y-4">
+                            <!-- Reward 1 -->
+                            <div class="p-4 bg-surface rounded-xl hover:shadow-sm transition-shadow cursor-pointer">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <div class="w-12 h-12 bg-achievement-100 text-achievement rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-semibold text-text-primary mb-1">Digital Certificate</p>
+                                        <p class="text-sm text-text-secondary mb-2">Official recognition certificate</p>
+                                        <div class="flex items-center justify-between">
+                                            <span class="badge badge-achievement">500 Points</span>
+                                            <button class="text-sm text-primary hover:text-primary-700 font-medium">Redeem</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Reward 2 -->
+                            <div class="p-4 bg-surface rounded-xl hover:shadow-sm transition-shadow cursor-pointer">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <div class="w-12 h-12 bg-primary-100 text-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-semibold text-text-primary mb-1">Featured Story</p>
+                                        <p class="text-sm text-text-secondary mb-2">Share your impact story</p>
+                                        <div class="flex items-center justify-between">
+                                            <span class="badge badge-primary">750 Points</span>
+                                            <button class="text-sm text-primary hover:text-primary-700 font-medium">Redeem</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Reward 3 -->
+                            <div class="p-4 bg-surface rounded-xl opacity-50">
+                                <div class="flex items-start gap-3 mb-3">
+                                    <div class="w-12 h-12 bg-success-100 text-success rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <p class="font-semibold text-text-primary mb-1">Exclusive Badge</p>
+                                        <p class="text-sm text-text-secondary mb-2">Limited edition profile badge</p>
+                                        <div class="flex items-center justify-between">
+                                            <span class="badge bg-text-tertiary text-white">1,500 Points</span>
+                                            <span class="text-sm text-text-tertiary">Locked</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Impact Summary -->
+                    <div class="card bg-gradient-to-br from-accent-50 to-primary-50">
+                        <div class="text-center">
+                            <div class="inline-flex items-center justify-center w-16 h-16 bg-accent-100 text-accent rounded-full mb-4">
+                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-heading font-bold text-text-primary mb-2">Your Impact</h3>
+                            <p class="text-text-secondary mb-6">You've made a difference in 50 lives through your generous donations</p>
+                            <a href="impact_stories_hub.html" class="btn btn-accent w-full">
+                                View Impact Stories
+                                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <h2 class="text-xl font-heading font-bold text-text-primary mb-4">Quick Actions</h2>
+                        <div class="space-y-3">
+                            <a href="search_and_match_results.html" class="btn btn-outline w-full justify-start">
+                                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                Schedule Donation
+                            </a>
+                            <button onclick="shareAchievement()" class="btn btn-outline w-full justify-start">
+                                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                                </svg>
+                                Share Progress
+                            </button>
+                            <a href="impact_stories_hub.html" class="btn btn-outline w-full justify-start">
+                                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                </svg>
+                                Read Stories
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-elevated border-t border-border py-12">
+        <div class="container-custom">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="18" fill="#2563EB" opacity="0.1"/>
+                            <path d="M20 8C15.5817 8 12 11.5817 12 16C12 21.25 20 32 20 32C20 32 28 21.25 28 16C28 11.5817 24.4183 8 20 8Z" fill="#2563EB"/>
+                            <circle cx="20" cy="16" r="3" fill="white"/>
+                            <path d="M20 19L18 24H22L20 19Z" fill="#DC2626"/>
+                        </svg>
+                        <span class="text-xl font-heading font-bold text-primary">LifeLink</span>
+                    </div>
+                    <p class="text-sm text-text-secondary mb-4">Connecting life-saving donors with recipients worldwide.</p>
+                    <div class="flex items-center gap-3">
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-surface hover:bg-primary hover:text-primary-foreground rounded-lg flex items-center justify-center transition-colors" aria-label="Facebook">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-surface hover:bg-primary hover:text-primary-foreground rounded-lg flex items-center justify-center transition-colors" aria-label="Twitter">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="w-10 h-10 bg-surface hover:bg-primary hover:text-primary-foreground rounded-lg flex items-center justify-center transition-colors" aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-semibold text-text-primary mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="home_dashboard.html" class="text-sm text-text-secondary hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="donor_registration.html" class="text-sm text-text-secondary hover:text-primary transition-colors">Become a Donor</a></li>
+                        <li><a href="recipient_registration.html" class="text-sm text-text-secondary hover:text-primary transition-colors">Find Help</a></li>
+                        <li><a href="search_and_match_results.html" class="text-sm text-text-secondary hover:text-primary transition-colors">Search Donors</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h3 class="font-semibold text-text-primary mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="impact_stories_hub.html" class="text-sm text-text-secondary hover:text-primary transition-colors">Impact Stories</a></li>
+                        <li><a href="dono_meter_dashboard.html" class="text-sm text-text-secondary hover:text-primary transition-colors">Dono-Meter</a></li>
+                        <li><a href="javascript:void(0)" class="text-sm text-text-secondary hover:text-primary transition-colors">Education Hub</a></li>
+                        <li><a href="javascript:void(0)" class="text-sm text-text-secondary hover:text-primary transition-colors">Community Forum</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="font-semibold text-text-primary mb-4">Contact</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2 text-sm text-text-secondary">
+                            <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <span>support@lifelink.org</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-text-secondary">
+                            <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span>1-800-LIFELINK</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-sm text-text-secondary">
+                            <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span>Global Headquarters<br>New York, USA</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-text-secondary">© 2026 LifeLink. All Rights Reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="javascript:void(0)" class="text-sm text-text-secondary hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="javascript:void(0)" class="text-sm text-text-secondary hover:text-primary transition-colors">Terms of Service</a>
+                    <a href="javascript:void(0)" class="text-sm text-text-secondary hover:text-primary transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Achievement Modal Functions
+        function closeAchievementModal() {
+            document.getElementById('achievementModal').classList.add('hidden');
+        }
+
+        function shareAchievement() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'LifeLink Achievement',
+                    text: 'I just unlocked the Century Club badge on LifeLink! Join me in saving lives.',
+                    url: window.location.href
+                }).catch(err => console.log('Error sharing:', err));
+            } else {
+                alert('Achievement shared! (Share API not supported in this browser)');
+            }
+            closeAchievementModal();
+        }
+
+        // Show Badge Details
+        function showBadgeDetails(badgeName) {
+            alert(`Badge: ${badgeName}\n\nClick to view detailed information about this achievement.`);
+        }
+
+        // Animate Progress Bar on Load
+        window.addEventListener('load', () => {
+            const progressBar = document.getElementById('levelProgress');
+            progressBar.style.width = '0%';
+            setTimeout(() => {
+                progressBar.style.width = '83.33%';
+            }, 100);
+        });
+
+        // Counter Animation
+        function animateCounter(element, target) {
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    element.textContent = Math.floor(current).toLocaleString();
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target.toLocaleString();
+                }
+            };
+
+            updateCounter();
+        }
+
+        // Intersection Observer for Counter Animation
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.textContent.replace(/,/g, ''));
+                    animateCounter(entry.target, target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('#totalPoints, #livesSaved').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // Demo: Show Achievement Modal after 3 seconds
+        setTimeout(() => {
+            // Uncomment to show modal on page load
+            // document.getElementById('achievementModal').classList.remove('hidden');
+        }, 3000);
+
+        // Close modal on overlay click
+        document.getElementById('achievementModal').addEventListener('click', (e) => {
+            if (e.target.id === 'achievementModal') {
+                closeAchievementModal();
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
